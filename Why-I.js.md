@@ -2,4 +2,4 @@ I.js is a simple library designed to make it as easy as possible to connect a da
 
 ### Yeah, but why the letter I?
 
-We were just looking for a short, simple, 1-character function name to use. Also, we're hip-hop fans with a deep respect for Kendrick Lamar.
+We were just looking for a short, simple, 1-character function name to use.
