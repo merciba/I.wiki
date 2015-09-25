@@ -48,6 +48,16 @@ function(next) {                // 'next' emits data to the instance
 }
 ```
 
+###### String
+
+A string passed in as the `source` assumes you're binding a DOM element. It must contain first the DOM method, like 'click' or 'mouseover', and after that it must contain the CSS Selector id, like '#myelement'. The two must be separated by a single space, à la [Backbone.js Views](http://backbonejs.org/#View-events). 
+
+Your string, therefore, should look like:
+
+```
+"click #myelement"
+``` 
+
 ##### `capture`
 
 ##### `hooks`
