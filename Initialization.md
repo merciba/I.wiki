@@ -36,7 +36,7 @@ The corresponding template. Must reference at least one variable within double c
 
 A function passed in as `source` is responsible for emitting the data that will be sent. This is so that you may emit your own data stream to the I.js instance. 
 
-Every `source` function receives the a function as the sole argument. Use this I.js-provided function to send your variable through the hooks, to the DOM. 
+Every `source` function receives a function as the sole argument. Use this I.js-provided function to send your variable through the hooks, to the DOM. 
 
 Perhaps the easiest example of this is the clock demo. This function will send the current time every second using `setInterval`:
 
