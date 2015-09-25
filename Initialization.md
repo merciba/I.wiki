@@ -1,4 +1,4 @@
-### Initialization Options
+### Options
 
 I.js may be instantiated with the following options: 
 
