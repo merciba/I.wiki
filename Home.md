@@ -60,8 +60,27 @@ Your string, therefore, should look like:
 "click #myelement"
 ``` 
 
+###### Object
+
+An object passed in as the `source` assumes you're binding a PubNub Stream. It must correspond to the following structure:
+
+```
+{
+    pubnub: {
+        subscribe_key: '<pubnub-subscribe-key>',
+        channel: '<pubnub-channel>'
+    }
+}
+```
+
 ##### `capture`
+
+The CSS Selector for an element which will be `.val()`'d each time your `source` emits. 
+
+Useful for binding text inputs to buttons, for example.
 
 ##### `hooks`
 
 I.js Hooks are used to modify data en-route to the DOM. The object passed here must correspond to the structure of the data passed through to the template. Properties referenced here must also exist in the template.
+
+Every hook function is passed the data itself as the sole argument. This function's return value will be passed along instead to the DOM. 
