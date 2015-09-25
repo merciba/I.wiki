@@ -1,0 +1,55 @@
+### Initialization Options
+
+I.js may be instantiated with the following options: 
+
+```JavaScript
+    var tmpl = 'This is the first value: {{first}}. Second has two nested values: {{second.one}} and  {{second.two}}'
+
+    var instance = i({
+        id: '<id>',                                      // Required. 
+        template: tmpl,                                  // Required. 
+        source: (Function || String || Object),          // Required. 
+        capture: '#<css-id>',                            // Optional. Required when 'source' is a string.
+        hooks: {                                         // Optional. 
+            first: Function,
+            second: {
+                one: Function,
+                two: Function
+            }
+        }
+    })
+```
+
+##### `id`
+
+The unique id of this instance. Must be unique and must match the element's i-* attribute.
+
+##### `template`
+
+The corresponding template. Must reference at least one variable within double curly-braces.
+
+##### `source`
+
+`source` accepts three different types - Function, String, and Object.
+
+###### Function
+
+A function passed in as `source` is responsible for emitting the data that will be sent. This is so that you may emit your own data stream to the I.js instance. 
+
+Every `source` function receives the a function as the sole argument. Use this I.js-provided function to send your variable through the hooks, to the DOM. 
+
+Perhaps the easiest example of this is the clock demo. This function will send the current time every second using `setInterval`:
+
+```JavaScript
+function(next) {                // 'next' emits data to the instance
+    setInterval(function() {
+        next(new Date())
+    }, 1000)                    // invokes 'next' every second with the updated time
+}
+```
+
+##### `capture`
+
+##### `hooks`
+
+I.js Hooks are used to modify data en-route to the DOM. The object passed here must correspond to the structure of the data passed through to the template. Properties referenced here must also exist in the template.
