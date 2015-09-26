@@ -1,1 +1,1 @@
-### [Instance Options](#instance-options)
+### [Instance Options](https://github.com/merciba/I/wiki#instance-options)
