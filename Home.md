@@ -5,7 +5,8 @@ I.js is a simple library designed to make it as easy as possible to connect a da
 I.js may be instantiated with the following options: 
 
 ```JavaScript
-    var tmpl = 'This is the first value: {{first}}. Second has two nested values: {{second.one}} and  {{second.two}}'
+    var tmpl = 'This is the first value: {{first}}.'+
+        'Second has two nested values: {{second.one}} and  {{second.two}}'
 
     var instance = i({
         id: '<id>',                                      // Required. 
