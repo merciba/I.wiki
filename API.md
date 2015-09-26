@@ -11,11 +11,11 @@ Here's an example of using JQuery to load an AJAX response and pipe it directly 
 ```JavaScript
     var test = i({
         id: "test",
-        template: 'hello {{value}}',
+        template: '{{value}}',
         source: function(next) {
             next({ value: '<img src="loading.gif">' });   // Use something here while the user waits
         }
     });
 
-    $.get( "http://<path-to-rest-endpoint>", test.asCallback());  // Assume the endpoint returns { value: 'world' }
+    $.get( "http://<path-to-rest-endpoint>", test.asCallback());  // Assume the endpoint returns { value: 'Hello World' }
 ```
