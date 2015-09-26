@@ -11,7 +11,13 @@ I.js may be instantiated with the following options:
         id: '<id>',                                      // Required. 
         template: tmpl,                                  // Required. 
         source: (Function || String || Object),          // Required. 
-        capture: '#<css-id>',                            // Optional. Required when 'source' is a string.
+        capture: {                                       // Optional. Required when 'source' is a string.
+            first: '#<css-id>',
+            second: {
+                one: '#<another-css-id>',
+                two: '#<another-css-id>'
+            }
+        }
         hooks: {                                         // Optional. 
             first: Function,
             second: {
@@ -22,19 +28,19 @@ I.js may be instantiated with the following options:
     })
 ```
 
-##### `id`
+#### `id`
 
 The unique id of this instance. Must be unique and must match the element's i-* attribute.
 
-##### `template`
+#### `template`
 
 The corresponding template. Must reference at least one variable within double curly-braces.
 
-##### `source`
+#### `source`
 
 `source` accepts three different types - Function, String, and Object.
 
-###### Function
+##### Function
 
 A function passed in as `source` is responsible for emitting the data that will be sent. This is so that you may emit your own data stream to the I.js instance. 
 
@@ -50,7 +56,7 @@ function(next) {                // 'next' emits data to the instance
 }
 ```
 
-###### String
+##### String
 
 A string passed in as the `source` assumes you're binding a DOM element. It must contain first the DOM method, like 'click' or 'mouseover', and after that it must contain the CSS Selector id, like '#myelement'. The two must be separated by a single space, à la [Backbone.js Views](http://backbonejs.org/#View-events). 
 
@@ -60,9 +66,42 @@ Your string, therefore, should look like:
 "click #myelement"
 ``` 
 
-###### Object
+##### Object
 
-An object passed in as the `source` assumes you're binding a PubNub Stream. It must correspond to the following structure:
+An object passed in as the `source` assumes you're either using another Event Emitter (e.g. WebSockets) or binding a PubNub Stream.  
+
+###### Binding a WebSocket connection
+
+Passing an event emitting object to `source` will listen automatically on a channel corresponding to the `i-<id>` of the I.js instance. For example, using [Socket.io](http://socket.io/): 
+
+```JavaScript
+// Client-side (Browser)
+
+var socket = io('http://<path-to-socket>');
+
+var element = i({
+    id: 'myElement',
+    template: 'Hello {{value}}',
+    source: socket
+})
+```
+
+```JavaScript
+// Server-side (Node.js)
+
+var app = require('http').createServer(handler)
+var io = require('socket.io')(app);
+
+app.listen(80);
+
+io.on('connection', function (socket) {
+    socket.emit('i-myElement', { value: 'world' });
+});
+```
+
+###### Binding a PubNub Stream
+
+To bind a PubNub Stream, your `source` object must correspond to the following structure:
 
 ```
 {
@@ -76,6 +115,8 @@ An object passed in as the `source` assumes you're binding a PubNub Stream. It m
 ##### `capture`
 
 The CSS Selector for an element which will be `.val()`'d each time your `source` emits. 
+
+`capture` must have a directory structure matching the variables referenced in the template.
 
 Useful for binding text inputs to buttons, for example.
 
