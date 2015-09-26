@@ -3,3 +3,5 @@
 * [id](https://github.com/merciba/I/wiki#id)
 * [template](https://github.com/merciba/I/wiki#template)
 * [source](https://github.com/merciba/I/wiki#source)
+* [capture](https://github.com/merciba/I/wiki#capture)
+* [hooks](https://github.com/merciba/I/wiki#hooks)
