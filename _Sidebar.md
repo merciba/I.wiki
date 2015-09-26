@@ -1,1 +1,1 @@
-### [Instance Options](#instantiation)
+### [Instance Options](#instance-options)
