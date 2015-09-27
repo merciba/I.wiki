@@ -7,3 +7,4 @@
 [hooks](https://github.com/merciba/I/wiki#hooks)  
 
 ### [API](https://github.com/merciba/I/wiki/API)
+[asCallback](https://github.com/merciba/I/wiki/API#ascallback)  
