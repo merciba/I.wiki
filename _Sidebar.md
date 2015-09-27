@@ -8,3 +8,4 @@
 
 ### [API](https://github.com/merciba/I/wiki/API)
 [asCallback](https://github.com/merciba/I/wiki/API#ascallback)  
+[cleanup](https://github.com/merciba/I/wiki/API#cleanup)  
