@@ -19,3 +19,17 @@ Here's an example of using JQuery to load an AJAX response and pipe it directly 
 
     $.get( "http://<path-to-rest-endpoint>", test.asCallback());  // Assume the endpoint returns { value: 'Hello World' }
 ```
+
+### cleanup()
+
+Call `i.cleanup()` to unsubscribe from your `source` and unbind your elements. 
+
+For example: 
+
+```JavaScript
+    var element = i(options);
+    
+    element.cleanup();
+```
+
+No further action needed.
